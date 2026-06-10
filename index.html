@@ -225,7 +225,136 @@ transition:1s;
 opacity:1;
 transform:translateY(0);
 }
+.progress-container{
 
+width:100%;
+height:16px;
+
+background:#1a2135;
+
+border-radius:50px;
+
+overflow:hidden;
+
+margin-bottom:30px;
+
+}
+
+#progressBar{
+
+height:100%;
+
+width:20%;
+
+background:linear-gradient(
+90deg,
+#0066ff,
+#3a8dff
+);
+
+transition:.4s;
+
+box-shadow:0 0 15px #0066ff;
+
+}
+
+.input-group{
+
+margin-bottom:20px;
+
+}
+
+.input-group label{
+
+display:block;
+
+margin-bottom:10px;
+
+font-weight:600;
+
+}
+
+.input-group input,
+.input-group select{
+
+width:100%;
+
+padding:12px;
+
+background:#0f1728;
+
+border:1px solid rgba(255,255,255,.1);
+
+color:white;
+
+border-radius:10px;
+
+}
+
+.slider{
+
+width:100%;
+
+margin-top:10px;
+
+}
+
+.ratingValue{
+
+font-size:1.2rem;
+
+color:#f0b429;
+
+margin-top:5px;
+
+}
+
+#surveySection{
+
+min-height:700px;
+
+}
+
+.loadingScreen{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#0a0f1e;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+z-index:99999;
+
+}
+
+.ball{
+
+font-size:80px;
+
+animation:bounce 1s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-40px);
+}
+
+}
 footer{
 padding:50px;
 text-align:center;
@@ -273,7 +402,7 @@ EliteTouch FC
 
 </nav>
 
-<section class="hero">
+<section class="hero" id="home">
 
 <h1>
 Train Like An
@@ -284,7 +413,7 @@ Train Like An
 Master technique, tactical intelligence, physical dominance and mental resilience through structured football training.
 </p>
 
-<button class="btn">
+<button class="btn" id="openSurvey">
 Start Assessment
 </button>
 
@@ -354,7 +483,43 @@ EliteTouch Philosophy
 </div>
 
 </section>
+<section id="surveySection" class="section fade" style="display:none;">
 
+<h2 class="section-title">
+Elite Football Assessment
+</h2>
+
+<div class="card">
+
+<div class="progress-container">
+
+<div id="progressBar"></div>
+
+</div>
+
+<h3 id="stepTitle">
+Personal Information
+</h3>
+
+<div id="surveyContent">
+
+</div>
+
+<div style="margin-top:25px;display:flex;gap:15px;">
+
+<button class="btn" id="prevBtn">
+Previous
+</button>
+
+<button class="btn" id="nextBtn">
+Next
+</button>
+
+</div>
+
+</div>
+
+</section>
 <footer>
 
 EliteTouch FC © 2026
@@ -518,7 +683,361 @@ canvas.width=window.innerWidth;
 canvas.height=window.innerHeight;
 
 });
+const surveyData={};
 
+const surveySteps=[
+
+{
+title:"Personal Information",
+
+html:`
+
+<div class="input-group">
+<label>Age</label>
+<input id="age">
+</div>
+
+<div class="input-group">
+<label>Height (cm)</label>
+<input id="height">
+</div>
+
+<div class="input-group">
+<label>Weight (kg)</label>
+<input id="weight">
+</div>
+
+<div class="input-group">
+<label>Dominant Foot</label>
+<select id="foot">
+
+<option>Right</option>
+<option>Left</option>
+<option>Both</option>
+
+</select>
+</div>
+
+`
+},
+
+{
+title:"Technical Skills",
+
+html:`
+
+<div class="input-group">
+
+<label>
+Weak Foot Ability
+</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+<div class="input-group">
+
+<label>
+Short Passing
+</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+<div class="input-group">
+
+<label>
+Dribbling
+</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+<div class="input-group">
+
+<label>
+Shooting
+</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+`
+},
+
+{
+title:"Physical Attributes",
+
+html:`
+
+<div class="input-group">
+
+<label>Sprint Speed</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+<div class="input-group">
+
+<label>Acceleration</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+<div class="input-group">
+
+<label>Stamina</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+`
+},
+
+{
+title:"Tactical & Mental",
+
+html:`
+
+<div class="input-group">
+
+<label>Positioning</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+<div class="input-group">
+
+<label>Decision Making</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+<div class="input-group">
+
+<label>Confidence</label>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+class="slider">
+
+</div>
+
+`
+},
+
+{
+title:"Goals",
+
+html:`
+
+<div class="input-group">
+
+<label>
+Main Goal
+</label>
+
+<select>
+
+<option>Improve Shooting</option>
+
+<option>Improve Passing</option>
+
+<option>Improve Dribbling</option>
+
+<option>Increase Speed</option>
+
+<option>Increase Stamina</option>
+
+</select>
+
+</div>
+
+`
+}
+
+];
+
+let currentStep=0;
+
+const surveySection=
+document.getElementById(
+"surveySection"
+);
+
+const openSurvey=
+document.getElementById(
+"openSurvey"
+);
+
+const surveyContent=
+document.getElementById(
+"surveyContent"
+);
+
+const stepTitle=
+document.getElementById(
+"stepTitle"
+);
+
+const progressBar=
+document.getElementById(
+"progressBar"
+);
+
+function renderSurvey(){
+
+stepTitle.innerText=
+surveySteps[currentStep].title;
+
+surveyContent.innerHTML=
+surveySteps[currentStep].html;
+
+progressBar.style.width=
+((currentStep+1)
+/surveySteps.length*100)
++"%";
+
+}
+
+openSurvey.onclick=()=>{
+
+surveySection.style.display=
+"block";
+
+surveySection.scrollIntoView({
+behavior:"smooth"
+});
+
+renderSurvey();
+
+};
+
+document.getElementById(
+"nextBtn"
+).onclick=()=>{
+
+if(
+currentStep
+<
+surveySteps.length-1
+){
+
+currentStep++;
+
+renderSurvey();
+
+}
+else{
+
+showLoading();
+
+}
+
+};
+
+document.getElementById(
+"prevBtn"
+).onclick=()=>{
+
+if(currentStep>0){
+
+currentStep--;
+
+renderSurvey();
+
+}
+
+};
+
+function showLoading(){
+
+const loader=
+document.createElement("div");
+
+loader.className=
+"loadingScreen";
+
+loader.innerHTML=
+`
+<div class="ball">⚽</div>
+<h2>
+Analyzing your profile...
+</h2>
+`;
+
+document.body.appendChild(
+loader
+);
+
+setTimeout(()=>{
+
+loader.remove();
+
+alert(
+"Phase 2 Complete. Dashboard arrives in Phase 3."
+);
+
+},3000);
+
+}
 </script>
 
 </body>
