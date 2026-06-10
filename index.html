@@ -478,6 +478,99 @@ width:0;
 transition:1.2s;
 
 }
+.day-card{
+
+margin-bottom:25px;
+
+background:#12192c;
+
+border-radius:20px;
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,.05);
+
+}
+
+.day-header{
+
+padding:20px;
+
+cursor:pointer;
+
+font-size:1.5rem;
+
+font-weight:700;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:
+linear-gradient(
+90deg,
+#0066ff,
+#0f1728
+);
+
+}
+
+.day-content{
+
+max-height:0;
+
+overflow:hidden;
+
+transition:.5s;
+
+background:#111827;
+
+}
+
+.day-content.active{
+
+max-height:1200px;
+
+padding:20px;
+
+}
+
+.session{
+
+padding:15px;
+
+margin-bottom:15px;
+
+border-radius:12px;
+
+}
+
+.warmup{
+background:rgba(255,170,0,.15);
+border-left:5px solid #f0b429;
+}
+
+.technical{
+background:rgba(0,102,255,.15);
+border-left:5px solid #0066ff;
+}
+
+.physical{
+background:rgba(0,255,100,.15);
+border-left:5px solid #00ff88;
+}
+
+.mental{
+background:rgba(180,0,255,.15);
+border-left:5px solid #b400ff;
+}
+
+.recovery{
+background:rgba(255,255,255,.08);
+border-left:5px solid white;
+}
 footer{
 padding:50px;
 text-align:center;
@@ -644,7 +737,21 @@ Next
 
 </section>
 <section id="resultsDashboard" class="section fade" style="display:none;">
+<section
+id="weeklyPlanSection"
+class="section fade"
+style="display:none;"
+>
 
+<h2 class="section-title">
+Personalized Weekly Training Plan
+</h2>
+
+<div id="weeklyPlanContainer">
+
+</div>
+
+</section>
 <h2 class="section-title">
 Player Analysis Dashboard
 </h2>
@@ -869,7 +976,32 @@ animate
 }
 
 animate();
+const savedPlan=
+localStorage.getItem(
+"eliteTouchWeeklyPlan"
+);
 
+if(savedPlan){
+
+const planSection=
+document.getElementById(
+"weeklyPlanSection"
+);
+
+planSection.style.display=
+"block";
+
+document.getElementById(
+"weeklyPlanContainer"
+).innerHTML=
+savedPlan;
+
+setTimeout(
+activateAccordions,
+200
+);
+
+}
 window.addEventListener("resize",()=>{
 
 canvas.width=window.innerWidth;
@@ -1320,6 +1452,12 @@ mental,
 footballLevel,
 fitnessLevel
 );
+generateWeeklyPlan(
+technical,
+physical,
+tactical,
+mental
+);
 
 }
 function drawRadar(
@@ -1579,6 +1717,199 @@ football,
 fitness
 
 })
+
+);
+
+}
+function generateWeeklyPlan(
+technical,
+physical,
+tactical,
+mental
+){
+
+const container=
+document.getElementById(
+"weeklyPlanContainer"
+);
+
+document.getElementById(
+"weeklyPlanSection"
+).style.display="block";
+
+const days=[
+
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+
+];
+
+const plans={
+
+Monday:[
+["warmup",
+"6:00 AM - Dynamic Warm Up"],
+["technical",
+"Dribbling Circuit"],
+["technical",
+"Shooting Practice"],
+["recovery",
+"Stretching"]
+],
+
+Tuesday:[
+["warmup",
+"Mobility Routine"],
+["technical",
+"Passing & Vision"],
+["mental",
+"Decision Making Training"],
+["recovery",
+"Cool Down"]
+],
+
+Wednesday:[
+["warmup",
+"Dynamic Stretching"],
+["physical",
+"Strength Session"],
+["physical",
+"Core Training"],
+["recovery",
+"Foam Rolling"]
+],
+
+Thursday:[
+["warmup",
+"Warm Up"],
+["technical",
+"Crossing Practice"],
+["technical",
+"Set Pieces"],
+["mental",
+"Match Analysis"]
+],
+
+Friday:[
+["warmup",
+"Activation"],
+["technical",
+"Game Simulation"],
+["mental",
+"Scanning Exercises"],
+["recovery",
+"Stretching"]
+],
+
+Saturday:[
+["warmup",
+"Warm Up"],
+["physical",
+"Speed & Agility"],
+["technical",
+"1v1 Drills"],
+["recovery",
+"Mobility"]
+],
+
+Sunday:[
+["recovery",
+"Light Walk"],
+["mental",
+"Visualization"],
+["mental",
+"Goal Setting"],
+["recovery",
+"Recovery Session"]
+]
+
+};
+
+container.innerHTML="";
+
+days.forEach(day=>{
+
+let html=`
+
+<div class="day-card">
+
+<div class="day-header">
+
+${day}
+
+<span>+</span>
+
+</div>
+
+<div class="day-content">
+
+`;
+
+plans[day].forEach(session=>{
+
+html+=`
+
+<div class="session ${session[0]}">
+
+${session[1]}
+
+</div>
+
+`;
+
+});
+
+html+=`
+
+</div>
+
+</div>
+
+`;
+
+container.innerHTML+=html;
+
+});
+
+activateAccordions();
+
+savePlan();
+
+}
+function activateAccordions(){
+
+document
+.querySelectorAll(".day-header")
+.forEach(header=>{
+
+header.onclick=()=>{
+
+const content=
+header.nextElementSibling;
+
+content.classList.toggle(
+"active"
+);
+
+};
+
+});
+
+}
+function savePlan(){
+
+localStorage.setItem(
+
+"eliteTouchWeeklyPlan",
+
+document.getElementById(
+"weeklyPlanContainer"
+).innerHTML
 
 );
 
