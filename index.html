@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EliteTouch FC</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#0a0f1e;
+--card:#111827;
+--blue:#0066ff;
+--white:#ffffff;
+--gold:#f0b429;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:var(--bg);
+color:white;
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+}
+
+h1,h2,h3{
+font-family:'Rajdhani',sans-serif;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:70px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:0 40px;
+
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+
+z-index:1000;
+}
+
+.logo{
+font-size:2rem;
+font-weight:bold;
+color:var(--gold);
+}
+
+.nav-links{
+display:flex;
+gap:20px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+position:relative;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+bottom:-6px;
+left:0;
+width:0;
+height:2px;
+background:var(--blue);
+transition:.3s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.hero{
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+text-align:center;
+}
+
+.hero h1{
+font-size:5rem;
+}
+
+.hero span{
+color:var(--blue);
+}
+
+.hero p{
+margin-top:15px;
+font-size:1.2rem;
+max-width:700px;
+}
+
+.btn{
+margin-top:25px;
+padding:15px 35px;
+
+background:var(--blue);
+
+border:none;
+color:white;
+cursor:pointer;
+
+border-radius:10px;
+
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px var(--blue);
+}
+
+.section{
+padding:120px 8%;
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+margin-top:20px;
+
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 20px rgba(0,102,255,.4);
+}
+
+.fade{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+<div class="logo">EliteTouch FC</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">Survey</a>
+<a href="#">My Plan</a>
+<a href="#">Shooting</a>
+<a href="#">Dribbling</a>
+<a href="#">Passing</a>
+</div>
+</nav>
+
+<section class="hero">
+
+<h1>Train Like An <span>Elite Footballer</span></h1>
+
+<p>
+Professional football training platform built to improve
+your technical, tactical, physical and mental game.
+</p>
+
+<button class="btn">
+Start Survey
+</button>
+
+</section>
+
+<section class="section fade">
+
+<h2>Daily Tip</h2>
+
+<div class="card" id="dailyTip">
+
+Always scan the field before receiving the ball.
+
+</div>
+
+</section>
+
+<script>
+
+const tips=[
+"Scan before receiving.",
+"Use your weak foot daily.",
+"Master first touch before skill moves.",
+"Keep your head up while dribbling.",
+"Train game speed, not training speed.",
+"Defend with your feet, not your hands."
+];
+
+const tipBox=document.getElementById("dailyTip");
+
+setInterval(()=>{
+
+tipBox.innerText=
+tips[Math.floor(Math.random()*tips.length)];
+
+},5000);
+
+const observer=
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+
+observer.observe(el);
+
+});
+
+const canvas=
+document.getElementById("particles");
+
+const ctx=
+canvas.getContext("2d");
+
+canvas.width=
+window.innerWidth;
+
+canvas.height=
+window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<100;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(
+0,0,
+canvas.width,
+canvas.height
+);
+
+ctx.fillStyle=
+"white";
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.arc(
+p.x,
+p.y,
+p.r,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+p.y+=0.2;
+
+if(p.y>canvas.height){
+
+p.y=0;
+
+}
+
+});
+
+requestAnimationFrame(
+animate
+);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
