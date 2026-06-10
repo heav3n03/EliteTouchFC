@@ -15,22 +15,23 @@
 
 :root{
 --bg:#0a0f1e;
---card:#111827;
+--card:#12192c;
 --blue:#0066ff;
---white:#ffffff;
 --gold:#f0b429;
+--white:#ffffff;
 }
 
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
+scroll-behavior:smooth;
 }
 
 body{
+font-family:'Inter',sans-serif;
 background:var(--bg);
 color:white;
-font-family:'Inter',sans-serif;
 overflow-x:hidden;
 }
 
@@ -38,12 +39,21 @@ h1,h2,h3{
 font-family:'Rajdhani',sans-serif;
 }
 
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
 nav{
 position:fixed;
 top:0;
 left:0;
 width:100%;
-height:70px;
+height:75px;
 
 display:flex;
 justify-content:space-between;
@@ -51,37 +61,43 @@ align-items:center;
 
 padding:0 40px;
 
-background:rgba(255,255,255,0.05);
+background:rgba(255,255,255,.05);
 backdrop-filter:blur(12px);
+
+border-bottom:1px solid rgba(255,255,255,.08);
 
 z-index:1000;
 }
 
 .logo{
 font-size:2rem;
-font-weight:bold;
+font-weight:700;
 color:var(--gold);
 }
 
 .nav-links{
 display:flex;
-gap:20px;
+gap:25px;
 }
 
 .nav-links a{
 color:white;
 text-decoration:none;
+font-weight:500;
 position:relative;
 }
 
 .nav-links a::after{
 content:'';
 position:absolute;
-bottom:-6px;
+bottom:-5px;
 left:0;
+
 width:0;
 height:2px;
+
 background:var(--blue);
+
 transition:.3s;
 }
 
@@ -98,63 +114,110 @@ align-items:center;
 flex-direction:column;
 
 text-align:center;
+padding:20px;
 }
 
 .hero h1{
-font-size:5rem;
+font-size:6rem;
+max-width:1000px;
+line-height:1;
 }
 
 .hero span{
 color:var(--blue);
+text-shadow:0 0 20px var(--blue);
 }
 
 .hero p{
-margin-top:15px;
+margin-top:20px;
+max-width:800px;
 font-size:1.2rem;
-max-width:700px;
+opacity:.9;
 }
 
 .btn{
-margin-top:25px;
-padding:15px 35px;
+margin-top:30px;
+
+padding:15px 40px;
 
 background:var(--blue);
 
 border:none;
-color:white;
-cursor:pointer;
+border-radius:12px;
 
-border-radius:10px;
+color:white;
+
+font-size:1rem;
+cursor:pointer;
 
 transition:.3s;
 }
 
 .btn:hover{
 transform:translateY(-5px);
-box-shadow:0 0 20px var(--blue);
+box-shadow:0 0 25px var(--blue);
 }
 
 .section{
-padding:120px 8%;
+padding:100px 8%;
+}
+
+.section-title{
+font-size:3rem;
+margin-bottom:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
 }
 
 .card{
 background:var(--card);
-padding:25px;
-border-radius:20px;
-margin-top:20px;
 
-transition:.3s;
+padding:25px;
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,.05);
+
+transition:.4s;
 }
 
 .card:hover{
-transform:translateY(-8px);
-box-shadow:0 0 20px rgba(0,102,255,.4);
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(0,102,255,.4);
+}
+
+.card h3{
+margin-bottom:15px;
+font-size:1.7rem;
+}
+
+.tip-text{
+font-size:1.2rem;
+line-height:1.6;
+}
+
+.drill-badge{
+display:inline-block;
+
+background:var(--gold);
+
+padding:6px 12px;
+
+border-radius:50px;
+
+margin-bottom:15px;
+
+color:black;
+font-weight:700;
 }
 
 .fade{
 opacity:0;
-transform:translateY(50px);
+transform:translateY(60px);
 transition:1s;
 }
 
@@ -163,84 +226,210 @@ opacity:1;
 transform:translateY(0);
 }
 
-#particles{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-z-index:-1;
+footer{
+padding:50px;
+text-align:center;
+opacity:.7;
+}
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:3.5rem;
+}
+
+nav{
+padding:0 20px;
+}
+
+.nav-links{
+display:none;
+}
+
 }
 
 </style>
 </head>
-
 <body>
 
 <canvas id="particles"></canvas>
 
 <nav>
-<div class="logo">EliteTouch FC</div>
+
+<div class="logo">
+EliteTouch FC
+</div>
 
 <div class="nav-links">
+
 <a href="#">Home</a>
 <a href="#">Survey</a>
 <a href="#">My Plan</a>
 <a href="#">Shooting</a>
 <a href="#">Dribbling</a>
 <a href="#">Passing</a>
+
 </div>
+
 </nav>
 
 <section class="hero">
 
-<h1>Train Like An <span>Elite Footballer</span></h1>
+<h1>
+Train Like An
+<span>Elite Footballer</span>
+</h1>
 
 <p>
-Professional football training platform built to improve
-your technical, tactical, physical and mental game.
+Master technique, tactical intelligence, physical dominance and mental resilience through structured football training.
 </p>
 
 <button class="btn">
-Start Survey
+Start Assessment
 </button>
 
 </section>
 
 <section class="section fade">
 
-<h2>Daily Tip</h2>
+<h2 class="section-title">
+Daily Development
+</h2>
 
-<div class="card" id="dailyTip">
+<div class="grid">
 
-Always scan the field before receiving the ball.
+<div class="card">
+
+<h3>Daily Tip</h3>
+
+<div id="dailyTip" class="tip-text">
+Always scan over your shoulder before receiving the ball.
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="drill-badge">
+DRILL OF THE DAY
+</div>
+
+<h3 id="drillName">
+Wall Passing
+</h3>
+
+<p id="drillDescription">
+100 one-touch passes against a wall.
+</p>
+
+</div>
 
 </div>
 
 </section>
 
+<section class="section fade">
+
+<h2 class="section-title">
+EliteTouch Philosophy
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Technical Excellence</h3>
+<p>Develop world-class ball mastery, passing, first touch and finishing.</p>
+</div>
+
+<div class="card">
+<h3>Tactical Intelligence</h3>
+<p>Learn positioning, vision, pressing and space creation.</p>
+</div>
+
+<div class="card">
+<h3>Athletic Development</h3>
+<p>Build speed, agility, endurance and football-specific strength.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+EliteTouch FC © 2026
+
+</footer>
+
 <script>
 
 const tips=[
-"Scan before receiving.",
-"Use your weak foot daily.",
-"Master first touch before skill moves.",
+
+"Always scan before receiving the ball.",
+
+"Train your weak foot every session.",
+
 "Keep your head up while dribbling.",
-"Train game speed, not training speed.",
-"Defend with your feet, not your hands."
+
+"Focus on first touch before flashy skills.",
+
+"Pass and move immediately.",
+
+"Decision making beats pure speed."
 ];
 
-const tipBox=document.getElementById("dailyTip");
+const drills=[
+
+{
+name:"Wall Passing",
+desc:"100 one-touch passes against a wall."
+},
+
+{
+name:"Cone Dribbling",
+desc:"Complete 5 rounds using both feet."
+},
+
+{
+name:"First Touch Box",
+desc:"Control and redirect every touch."
+},
+
+{
+name:"Weak Foot Challenge",
+desc:"30 passes and 20 shots using weak foot."
+},
+
+{
+name:"Finishing Circuit",
+desc:"Driven shots, curlers and volleys."
+}
+
+];
+
+const tipElement=document.getElementById("dailyTip");
 
 setInterval(()=>{
 
-tipBox.innerText=
+tipElement.innerText=
 tips[Math.floor(Math.random()*tips.length)];
 
-},5000);
+},6000);
 
-const observer=
-new IntersectionObserver(entries=>{
+const drillName=document.getElementById("drillName");
+const drillDescription=document.getElementById("drillDescription");
+
+setInterval(()=>{
+
+const drill=
+drills[Math.floor(Math.random()*drills.length)];
+
+drillName.innerText=drill.name;
+drillDescription.innerText=drill.desc;
+
+},8000);
+
+const observer=new IntersectionObserver(entries=>{
 
 entries.forEach(entry=>{
 
@@ -252,7 +441,7 @@ entry.target.classList.add("show");
 
 });
 
-});
+},{threshold:.2});
 
 document.querySelectorAll(".fade").forEach(el=>{
 
@@ -260,21 +449,15 @@ observer.observe(el);
 
 });
 
-const canvas=
-document.getElementById("particles");
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
 
-const ctx=
-canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
 
-canvas.width=
-window.innerWidth;
+const particles=[];
 
-canvas.height=
-window.innerHeight;
-
-let particles=[];
-
-for(let i=0;i<100;i++){
+for(let i=0;i<120;i++){
 
 particles.push({
 
@@ -289,13 +472,13 @@ r:Math.random()*2
 function animate(){
 
 ctx.clearRect(
-0,0,
+0,
+0,
 canvas.width,
 canvas.height
 );
 
-ctx.fillStyle=
-"white";
+ctx.fillStyle="white";
 
 particles.forEach(p=>{
 
@@ -311,7 +494,7 @@ Math.PI*2
 
 ctx.fill();
 
-p.y+=0.2;
+p.y+=0.15;
 
 if(p.y>canvas.height){
 
@@ -328,6 +511,13 @@ animate
 }
 
 animate();
+
+window.addEventListener("resize",()=>{
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+});
 
 </script>
 
