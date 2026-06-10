@@ -571,6 +571,60 @@ border-left:5px solid #b400ff;
 background:rgba(255,255,255,.08);
 border-left:5px solid white;
 }
+.shooting-hero{
+
+height:450px;
+
+border-radius:25px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+text-align:center;
+
+margin-bottom:30px;
+
+background:
+linear-gradient(
+rgba(10,15,30,.75),
+rgba(10,15,30,.75)
+),
+url("https://images.unsplash.com/photo-1570498839593-e565b39455fc?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+background-position:center;
+
+}
+
+.shooting-hero h1{
+
+font-size:5rem;
+
+margin-bottom:15px;
+
+}
+
+.shooting-hero p{
+
+font-size:1.4rem;
+
+color:#f0b429;
+
+}
+.technique-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+
+gap:20px;
+
+margin-top:25px;
+
+}
 footer{
 padding:50px;
 text-align:center;
@@ -610,7 +664,7 @@ EliteTouch FC
 <a href="#">Home</a>
 <a href="#">Survey</a>
 <a href="#">My Plan</a>
-<a href="#">Shooting</a>
+<a href="#shootingSection">Shooting</a>
 <a href="#">Dribbling</a>
 <a href="#">Passing</a>
 
@@ -819,6 +873,181 @@ height="500">
 
 </div>
 
+</section>
+<section
+id="shootingSection"
+class="section fade">
+
+<div class="shooting-hero">
+
+<h1>Shooting Mastery</h1>
+
+<p>
+"Great strikers don't need many chances.
+They need one."
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>What Is Shooting?</h2>
+
+<p>
+
+Shooting is the ability to strike the ball
+accurately and powerfully toward goal.
+
+It includes:
+
+• Finishing
+
+• Long shots
+
+• Volleys
+
+• Weak foot shooting
+
+• First-time finishing
+
+• Curved finishes
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Why Shooting Matters</h2>
+
+<p>
+
+Matches are decided by goals.
+
+Elite players consistently convert
+limited opportunities.
+
+Strong shooting ability increases:
+
+• Goal output
+
+• Confidence
+
+• Match impact
+
+• Team value
+
+</p>
+
+</div>
+<div class="technique-grid">
+
+<div class="card">
+
+<h2>Instep Drive</h2>
+
+<p>
+
+Step 1:
+Plant foot beside ball and dont be named anuj gaur
+
+Step 2:
+Lock ankle and dont be almorian
+
+Step 3:
+Strike through center and dont be as gay as anuj
+
+Step 4:
+Follow through and not look like anuj gaur
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Inside Foot Finish</h2>
+
+<p>
+
+Used for precision.
+
+Ideal for:
+
+• 1v1 situations
+
+• Far corner finishes
+
+• Controlled placement
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Curled Finish</h2>
+
+<p>
+
+Strike across the ball.
+
+Generate spin.
+
+Aim far post.
+
+Keep body balanced.
+
+</p>
+
+</div>
+
+</div>
+<div class="card">
+
+<h2>Drill Library</h2>
+
+<div id="drillLibrary">
+
+</div>
+
+</div>
+<div class="card">
+
+<h2>Pro Player To Study</h2>
+
+<h3>
+:contentReference[oaicite:0]{index=0}
+</h3>
+
+<p>
+
+Traits to Study:
+
+• Timing of runs
+
+• First-time finishing
+
+• Movement in box
+
+• Shot power
+
+• Composure
+
+</p>
+
+</div>
+<div class="card">
+
+<h2>Shooting Tips</h2>
+
+<div id="shootingTip">
+
+Watch goalkeeper position before shooting.
+
+</div>
+
+</div>
 </section>
 <footer>
 
@@ -1912,6 +2141,126 @@ document.getElementById(
 ).innerHTML
 
 );
+
+}
+const shootingDrills=[
+
+{
+name:"100 Ball Finishing",
+difficulty:"Beginner",
+duration:"20 min",
+equipment:"Ball + Goal"
+},
+
+{
+name:"Weak Foot Challenge",
+difficulty:"Intermediate",
+duration:"25 min",
+equipment:"Ball"
+},
+
+{
+name:"First Time Finishing",
+difficulty:"Intermediate",
+duration:"30 min",
+equipment:"Ball + Rebounder"
+},
+
+{
+name:"Near Post Finishing",
+difficulty:"Advanced",
+duration:"25 min",
+equipment:"Goal"
+},
+
+{
+name:"Far Post Curler",
+difficulty:"Advanced",
+duration:"30 min",
+equipment:"Goal"
+},
+
+{
+name:"Pressure Finishing",
+difficulty:"Advanced",
+duration:"35 min",
+equipment:"Partner"
+}
+
+];
+
+const drillContainer=
+document.getElementById(
+"drillLibrary"
+);
+
+if(drillContainer){
+
+shootingDrills.forEach(drill=>{
+
+drillContainer.innerHTML+=`
+
+<div class="card">
+
+<h3>${drill.name}</h3>
+
+<p>
+
+Difficulty:
+${drill.difficulty}
+
+<br><br>
+
+Duration:
+${drill.duration}
+
+<br><br>
+
+Equipment:
+${drill.equipment}
+
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+const shootingTips=[
+
+"Watch goalkeeper position before shooting.",
+
+"Aim corners, not power only.",
+
+"Keep head steady during contact.",
+
+"Practice weak foot daily.",
+
+"Follow through toward target."
+
+];
+
+const shootingTipBox=
+document.getElementById(
+"shootingTip"
+);
+
+if(shootingTipBox){
+
+setInterval(()=>{
+
+shootingTipBox.innerText=
+
+shootingTips[
+Math.floor(
+Math.random()*
+shootingTips.length
+)
+];
+
+},5000);
 
 }
 </script>
