@@ -664,9 +664,18 @@ EliteTouch FC
 <a href="#">Home</a>
 <a href="#">Survey</a>
 <a href="#">My Plan</a>
-<a href="#shootingSection">Shooting</a>
-<a href="#">Dribbling</a>
-<a href="#">Passing</a>
+<a href="#"
+onclick="loadSkill('shooting')">
+Shooting
+</a>
+<a href="#"
+onclick="loadSkill('dribbling')">
+Dribbling
+</a>
+<a href="#"
+onclick="loadSkill('passing')">
+Passing
+</a>
 
 </div>
 
@@ -876,7 +885,8 @@ height="500">
 </section>
 <section
 id="shootingSection"
-class="section fade">
+class="section fade"
+style="display:none;">
 
 <div class="shooting-hero">
 
@@ -1048,6 +1058,15 @@ Watch goalkeeper position before shooting.
 </div>
 
 </div>
+</section>
+<section
+id="skillEngine"
+class="section fade">
+
+<div id="skillContainer">
+
+</div>
+
 </section>
 <footer>
 
@@ -2263,6 +2282,298 @@ shootingTips.length
 },5000);
 
 }
+const footballSkills={
+
+shooting:{
+
+title:"Shooting Mastery",
+
+quote:
+"Great strikers need only one chance.",
+
+description:
+"Develop finishing, power and accuracy.",
+
+player:
+"Erling Haaland",
+
+tips:[
+
+"Aim corners first.",
+
+"Keep ankle locked.",
+
+"Watch goalkeeper movement."
+
+],
+
+techniques:[
+
+"Instep Drive",
+
+"Curled Finish",
+
+"First Time Finish",
+
+"Volley"
+
+],
+
+drills:[
+
+"100 Ball Finishing",
+
+"Weak Foot Challenge",
+
+"Near Post Finishing",
+
+"Pressure Finishing"
+
+]
+
+},
+
+dribbling:{
+
+title:"Elite Dribbling",
+
+quote:
+"The ball should feel attached to your foot.",
+
+description:
+"Improve control and 1v1 dominance.",
+
+player:
+"Lionel Messi",
+
+tips:[
+
+"Small touches.",
+
+"Keep knees bent.",
+
+"Head up while dribbling."
+
+],
+
+techniques:[
+
+"Body Feint",
+
+"Inside Outside",
+
+"Cruyff Turn",
+
+"Drag Back"
+
+],
+
+drills:[
+
+"Cone Weaving",
+
+"Gate Dribbling",
+
+"1v1 Channel",
+
+"Ball Mastery"
+
+]
+
+},
+
+passing:{
+
+title:"Passing Excellence",
+
+quote:
+"The ball travels faster than any player.",
+
+description:
+"Master short, long and creative passing.",
+
+player:
+"Kevin De Bruyne",
+
+tips:[
+
+"Open body shape.",
+
+"Scan before receiving.",
+
+"Pass with purpose."
+
+],
+
+techniques:[
+
+"Inside Pass",
+
+"Driven Pass",
+
+"Through Ball",
+
+"Switch Play"
+
+],
+
+drills:[
+
+"Wall Passing",
+
+"Target Passing",
+
+"One Touch Grid",
+
+"Passing Gates"
+
+]
+
+}
+
+};
+function loadSkill(skill){
+
+const data=
+footballSkills[skill];
+
+const container=
+document.getElementById(
+"skillContainer"
+);
+
+container.innerHTML=
+
+`
+<div class="shooting-hero">
+
+<h1>${data.title}</h1>
+
+<p>${data.quote}</p>
+
+</div>
+
+<div class="card">
+
+<h2>
+What Is It?
+</h2>
+
+<p>
+
+${data.description}
+
+</p>
+
+</div>
+
+<div class="technique-grid">
+
+${data.techniques.map(t=>`
+
+<div class="card">
+
+<h3>${t}</h3>
+
+<p>
+
+Master this technique through
+repetition and game application.
+
+</p>
+
+</div>
+
+`).join("")}
+
+</div>
+
+<div class="card">
+
+<h2>Drills</h2>
+
+${data.drills.map(d=>`
+
+<div class="card">
+
+<h3>${d}</h3>
+
+<p>
+
+Difficulty:
+Intermediate
+
+</p>
+
+</div>
+
+`).join("")}
+
+</div>
+
+<div class="card">
+
+<h2>Pro Player Study</h2>
+
+<h3>${data.player}</h3>
+
+</div>
+
+<div class="card">
+
+<h2>Tips</h2>
+
+<div id="dynamicTips">
+
+${data.tips[0]}
+
+</div>
+
+</div>
+
+`;
+
+document
+.getElementById(
+"skillEngine"
+)
+.scrollIntoView({
+behavior:"smooth"
+});
+
+runTipsCarousel(
+data.tips
+);
+
+}
+function runTipsCarousel(tips){
+
+const box=
+document.getElementById(
+"dynamicTips"
+);
+
+if(!box)return;
+
+let i=0;
+
+setInterval(()=>{
+
+i++;
+
+box.innerText=
+
+tips[
+i %
+tips.length
+];
+
+},4000);
+
+}
+loadSkill(
+"shooting"
+);
 </script>
 
 </body>
